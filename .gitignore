@@ -43,3 +43,6 @@ partial-runtime/
 
 idempiere-ks.properties
 idempiere.ks
+
+# Maven flatten plugin output
+.flattened-pom.xml

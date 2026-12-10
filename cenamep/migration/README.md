@@ -1,0 +1,16 @@
+# CENAMEP database migrations
+
+Re-runnable SQL scripts for CENAMEP-specific dictionary and database changes.
+They are not part of the core iDempiere migration folder, so SyncDB does not run them.
+
+Run each script, in name order, against the target database:
+
+```
+psql -h <host> -U adempiere -d <database> -1 -v ON_ERROR_STOP=1 -f cenamep/migration/postgresql/<script>.sql
+```
+
+Then run *Cache Reset* (System role) or restart the server.
+
+| Script | What it does |
+| --- | --- |
+| 202612101700_CENAMEP_Performance_Fixes.sql | Rewrites virtual columns that the access parser could not read (C_Invoice.Amounts, CheckNos, DateAccts, C_Payment.C_Order_DocumentNos) and the slow C_Payment.AsignedAmt; adds foreign key indexes; removes unused joins from M_Requisition_View; points the budget dashboard charts at the current fiscal year; adds an inactive housekeeping job for T_ReportStatementCDS. |
