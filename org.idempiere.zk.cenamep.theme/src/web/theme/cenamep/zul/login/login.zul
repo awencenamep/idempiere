@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+CENAMEP theme: same login components as iceblue_c (loginWindow, layout regions),
+only arranged as a two-column card (brand panel + form), like the SENAITE LIMS login.
+-->
+<?component name="loginInfo" inline="true" macroURI="~./theme/cenamep/zul/login/login-info.zul"?>
+<?component name="versionInfo" inline="true" macroURI="~./theme/cenamep/zul/login/version-info.zul"?>
+<zk>
+<borderlayout id="layout" sclass="login-window cen-login-window">
+	<center border="none" autoscroll="true" style="background-color: transparent;">
+		<vlayout use="org.adempiere.webui.component.FlexVlayout" 
+			pack="center" align="center" hflex="1" vflex="1">
+			<div sclass="cen-login-card">
+				<div sclass="cen-marca">
+					<div sclass="cen-regla"/>
+					<html><![CDATA[
+						<div class="cen-eyebrow">Centro Nacional de Metrología de Panamá</div>
+						<h1 class="cen-titulo">CENAMEP <span>ERP</span></h1>
+						<p class="cen-texto">Sistema de planificación de recursos empresariales.</p>
+						<ul class="cen-lista">
+							<li>Compras, ventas y facturación</li>
+							<li>Contabilidad y finanzas</li>
+							<li>Inventario y activos</li>
+						</ul>
+					]]></html>
+					<div sclass="cen-info">
+						<loginInfo/>
+						<versionInfo/>
+					</div>
+					<html><![CDATA[<div class="cen-pie">Uso interno · CENAMEP AIP</div>]]></html>
+				</div>
+				<div sclass="cen-form">
+					<window use="org.adempiere.webui.window.LoginWindow" id="loginWindow"/>
+				</div>
+			</div>
+		</vlayout>
+	</center>
+	<east sclass="login-east-panel">
+		<include src="~./theme/cenamep/zul/login/login-right.zul"/>
+	</east>
+	<west sclass="login-west-panel">
+		<include src="~./theme/cenamep/zul/login/login-left.zul"/>
+	</west>
+	<north sclass="login-north-panel">
+		<include src="~./theme/cenamep/zul/login/login-top.zul"/>
+	</north>
+	<south sclass="login-south-panel">
+		<include src="~./theme/cenamep/zul/login/login-bottom.zul"/>
+	</south>
+</borderlayout>
+</zk>

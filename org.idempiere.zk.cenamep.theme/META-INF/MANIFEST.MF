@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: CENAMEP Theme (based on Ice Blue Compact)
+Bundle-SymbolicName: org.idempiere.zk.cenamep.theme
+Bundle-Version: 13.0.0.qualifier
+Eclipse-BundleShape: dir
+Bundle-Vendor: CENAMEP AIP
+Fragment-Host: org.adempiere.ui.zk;bundle-version="11.0.0"
+Automatic-Module-Name: org.idempiere.zk.cenamep.theme
+Bundle-RequiredExecutionEnvironment: JavaSE-17
