@@ -485,6 +485,7 @@
         <setEntry value="org.idempiere.zk.breeze.theme@default:false"/>
         <setEntry value="org.idempiere.zk.datatable@default:false"/>
         <setEntry value="org.idempiere.zk.extra@default:default"/>
+        <setEntry value="org.idempiere.zk.cenamep.theme@default:false"/>
         <setEntry value="org.idempiere.zk.iceblue_c.theme@default:false"/>
         <setEntry value="org.idempiere.zk.pivot@default:false"/>
     </setAttribute>
