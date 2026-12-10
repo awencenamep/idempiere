@@ -1,12 +1,22 @@
 zk.afterLoad('calendar', function() {
-    zk.override(calendar.Event.prototype, "calculate_", function() {
+    // The calendar package can finish loading without some widget classes
+    // (for example when the browser fails while defining them). Skip the
+    // overrides for missing classes instead of throwing a TypeError.
+    function overrideIfPresent(cls, method, fn) {
+      if (typeof cls === "undefined" || cls == null || cls.prototype == null) {
+        return;
+      }
+      zk.override(cls.prototype, method, fn);
+    }
+
+    overrideIfPresent(calendar.Event, "calculate_", function() {
       if (typeof this.event === "undefined" || this.event == null) {
         return;
       }
       this.$calculate_.apply(this, arguments);
     });
 
-    zk.override(calendar.Event.prototype, "unbind_", function() {
+    overrideIfPresent(calendar.Event, "unbind_", function() {
       let node = this.$n();
       if (typeof node === "undefined") {
         return;
@@ -17,7 +27,7 @@ zk.afterLoad('calendar', function() {
       this.$unbind_.apply(this, arguments);
     });
 
-    zk.override(calendar.CalendarsMonth.prototype, "onSize", function() {
+    overrideIfPresent(calendar.CalendarsMonth, "onSize", function() {
       let cmp = this.$n();
       if (typeof cmp === "undefined" || cmp == null) {
         return;
@@ -25,7 +35,7 @@ zk.afterLoad('calendar', function() {
       this.$onSize.apply(this, arguments);
     });
 
-    zk.override(calendar.CalendarsDefault.prototype, "onSize", function() {
+    overrideIfPresent(calendar.CalendarsDefault, "onSize", function() {
       let cmp = this.$n();
       if (typeof cmp === "undefined" || cmp == null) {
         return;
